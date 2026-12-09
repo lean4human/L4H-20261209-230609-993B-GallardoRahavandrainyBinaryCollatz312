@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{F}_2[x]$ and let $M=x^2+x+1$.",
+      "id": "coefficient-ring-and-multiplier",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyCollatz312.M : (ZMod 2)[X] :=\n  X ^ 2 + X + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A polynomial is odd if it is coprime to $x(x+1)$. For a nonzero polynomial $S$, let $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$, where the two valuations are the multiplicities of $x$ and $x+1$ in $S$.",
+      "id": "oddness-and-valuations",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyCollatz312.oddPart (S : (ZMod 2)[X]) :\n    (ZMod 2)[X] :=\n  S /ₘ (X ^ S.rootMultiplicity 0 * (X - C 1) ^ S.rootMultiplicity 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a natural number $n\\ge 2$, start at $A=x^n+x+1$.",
+      "id": "initial-trinomial",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n →\n    let A : (ZMod 2)[X] := X ^ n + X + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $A_1=\\operatorname{odd}(A)$ and $A_{2k+3}=\\operatorname{odd}(1+MA_{2k+1})$ for $k\\ge 0$.",
+      "id": "odd-subsequence-recurrence",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyCollatz312.oddSeq (A : (ZMod 2)[X]) :\n    ℕ → (ZMod 2)[X]\n  | 0 => GallardoRahavandrainyCollatz312.oddPart A\n  | k + 1 => GallardoRahavandrainyCollatz312.oddPart\n      (1 + GallardoRahavandrainyCollatz312.M * GallardoRahavandrainyCollatz312.oddSeq A k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The odd subsequence runs from $A_1$ through its first occurrence of $1$.",
+      "id": "terminal-one-and-positive-degree",
+      "lean_fragment": "        0 < degreeAt k ∧\n        ∀ j : ℕ, j < 2 ^ t → degreeAt (k + j) = degreeAt k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s$ be the greatest integer such that $n-2^{s+1}\\ge 1$. Prove that for every positive integer $t\\le s-1$",
+      "id": "admissible-block-exponents",
+      "lean_fragment": "    ∀ t : ℕ, 1 ≤ t → 2 ^ (t + 2) < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the odd subsequence contains a block of $2^t$ consecutive terms of the same positive degree $d_t$.",
+      "id": "equal-degree-block",
+      "lean_fragment": "      ∃ k : ℕ,\n        (t = 1 → k = 2) ∧\n        (t = 2 → k = 4) ∧\n        0 < degreeAt k ∧\n        ∀ j : ℕ, j < 2 ^ t → degreeAt (k + j) = degreeAt k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t=1$ the specified terms are $A_5,A_7$.",
+      "id": "specified-block-t-one",
+      "lean_fragment": "        (t = 1 → k = 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t=2$ they are $A_9,A_{11},A_{13},A_{15}$.",
+      "id": "specified-block-t-two",
+      "lean_fragment": "        (t = 2 → k = 4) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-502f618f0c00ae8d50816d7fcc54de8f1699b4f7",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the odd-part iteration and every admissible equal-degree block, including the two starts specified in print. A contribution can prove the universal claim or disprove it by violating a required block.",
+      "credit": "Luis H. Gallardo and Olivier Rahavandrainy state Conjecture 3.12 in §3.10 of arXiv:2308.01181v2 (2023). Their Lemma 2.3 and Corollary 2.9 supply the degree monotonicity and terminal convention used here.",
+      "motivation": "The conjecture describes repeated degrees along the odd Collatz sequence of a fixed family of binary trinomials. The paper records examples on p. 16 and invokes these blocks in its discussion of the separate length formula.",
+      "statement": "Work in $\\mathbb{F}_2[x]$ and let $M=x^2+x+1$. A polynomial is odd if it is coprime to $x(x+1)$. For a nonzero polynomial $S$, let $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$, where the two valuations are the multiplicities of $x$ and $x+1$ in $S$.\n\nFor a natural number $n\\ge 2$, start at $A=x^n+x+1$. Put $A_1=\\operatorname{odd}(A)$ and $A_{2k+3}=\\operatorname{odd}(1+MA_{2k+1})$ for $k\\ge 0$. The odd subsequence runs from $A_1$ through its first occurrence of $1$.\n\nLet $s$ be the greatest integer such that $n-2^{s+1}\\ge 1$. Prove that for every positive integer $t\\le s-1$, the odd subsequence contains a block of $2^t$ consecutive terms of the same positive degree $d_t$. For $t=1$ the specified terms are $A_5,A_7$. For $t=2$ they are $A_9,A_{11},A_{13},A_{15}$. For positive $t$, the condition $t\\le s-1$ is equivalent to $2^{t+2}<n$.",
+      "title": "Gallardo–Rahavandrainy Conjecture 3.12 on equal-degree blocks in binary polynomial Collatz sequences"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化奇部递推和每个允许的等次数块，保留原文指定的两个起点。贡献者可证明该全称命题，或给出违反某项区段要求的反例来否证它。",
+      "credit": "Luis H. Gallardo 与 Olivier Rahavandrainy 于 2023 年在 arXiv:2308.01181v2 第 3.10 节提出猜想 3.12。等次数块的转写使用两位作者的引理 2.3 及推论 2.9。",
+      "motivation": "该猜想研究一族二元三项式的 Collatz 奇子序列中出现的等次数区段。论文第 16 页给出算例，并在讨论同节的长度公式时引用这些区段。",
+      "statement": "在 $\\mathbb{F}_2[x]$ 上令 $M=x^2+x+1$。与 $x(x+1)$ 互素的多项式称为奇多项式。对任意非零多项式 $S$，令 $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$，其中两个赋值分别是 $x$ 和 $x+1$ 在 $S$ 中的重数。\n\n对自然数 $n\\ge 2$，从 $A=x^n+x+1$ 出发。令 $A_1=\\operatorname{odd}(A)$，并对 $k\\ge 0$ 令 $A_{2k+3}=\\operatorname{odd}(1+MA_{2k+1})$。奇子序列从 $A_1$ 开始，到首次出现 $1$ 为止，包含该项。\n\n设 $s$ 是满足 $n-2^{s+1}\\ge 1$ 的最大整数。证明对每个满足 $t\\le s-1$ 的正整数 $t$，奇子序列都含有一块 $2^t$ 个连续项，其次数同为正整数 $d_t$。当 $t=1$ 时，原文指定的两项为 $A_5,A_7$。当 $t=2$ 时，指定的四项为 $A_9,A_{11},A_{13},A_{15}$。对正整数 $t$，条件 $t\\le s-1$ 等价于 $2^{t+2}<n$。",
+      "title": "Gallardo–Rahavandrainy 猜想 3.12（二元多项式 Collatz 奇子序列中的等次数块）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230609-993B-GallardoRahavandrainyBinaryCollatz312",
+  "review_scope": {
+    "boundary_cases": "No positive t is admissible for n from two through eight. The first allowed n is nine for t equal to one and seventeen for t equal to two. A block of size at least two excludes the terminal degree zero.",
+    "correspondence": {
+      "conclusion": "An admissible t has a block of two to the t terms of one positive degree, starting at zero-based index two for t equal to one and four for t equal to two.",
+      "correspondence": "Nonincrease of odd degrees makes the common-degree occurrences consecutive. Positivity and the absorbing terminal one make the total iteration equivalent to the finite sequence for these blocks.",
+      "definitions": "The coefficient field is ZMod 2. Odd parts use monic division by the full multiplicities at 0 and 1. Zero-based index k stands for the odd term numbered 2k plus 1.",
+      "hypotheses": "The exponent n is natural and at least two. For each positive integer t the paper’s maximality condition is equivalent to the Lean strict power bound.",
+      "reviewer": "site-review-VIjSwiK4eoF0NyCT_cQCEV31ongfcUzPc9MkUZ3zXzU",
+      "scope": "The target registers the positive statement of Conjecture 3.12 as an open question in the cited version. The paper’s later Conjecture 3.13 states its own length formula.",
+      "source_statement": "arXiv:2308.01181v2, §3.10, Conjecture 3.12 on p. 15, with the recurrence in §1 and the examples on p. 16."
+    },
+    "dependencies": "The target imports Mathlib for binary polynomials, root multiplicities and division. The semantic correspondence uses §1, Lemma 2.3 and Corollary 2.9 from the cited source.",
+    "domains": "The inputs are the nonzero binary trinomials with natural exponent n at least two. All iterate indices, admissible exponents and offsets are natural numbers.",
+    "nonvacuity": "The strict power bound is satisfied by taking n equal to two to the t plus two plus one. The n equal to 17 row exhibits both explicitly located blocks.",
+    "preparer": "site-publication-502f618f0c00ae8d50816d7fcc54de8f1699b4f7",
+    "reviewer": "site-review-VIjSwiK4eoF0NyCT_cQCEV31ongfcUzPc9MkUZ3zXzU",
+    "source_sha256": "46739485202ced7fc4f7d45fccade6d65252ccbdd5fb780c81a71e364951d6a4",
+    "target_digest": "ebce114e4fce2c4e61721823ca28730e0852f2faef73ecadf1aebd4bdf44cdb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luis H. Gallardo",
+      "Olivier Rahavandrainy"
+    ],
+    "locator": "§3.10, Conjecture 3.12, p. 15. The examples are on p. 16.",
+    "path": "README.md",
+    "prior_credit": "Gallardo and Rahavandrainy prove that the odd degrees are nonincreasing (Lemma 2.3, p. 4), describe the finite subsequence ending at 1 (Corollary 2.9, p. 5), and give seven examples for the conjectured family (p. 16).",
+    "revision": "502f618f0c00ae8d50816d7fcc54de8f1699b4f7",
+    "sha256": "46739485202ced7fc4f7d45fccade6d65252ccbdd5fb780c81a71e364951d6a4"
+  },
+  "source_digest": "46739485202ced7fc4f7d45fccade6d65252ccbdd5fb780c81a71e364951d6a4",
+  "sources": {
+    "README.md": {
+      "sha256": "46739485202ced7fc4f7d45fccade6d65252ccbdd5fb780c81a71e364951d6a4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The multiplier in the binary-polynomial Collatz transformation. -/\nnoncomputable def GallardoRahavandrainyCollatz312.M : (ZMod 2)[X] :=\n  X ^ 2 + X + 1\n\n/-- Remove all factors at the roots 0 and 1. Over ZMod 2, X - 1 = X + 1. -/\nnoncomputable def GallardoRahavandrainyCollatz312.oddPart (S : (ZMod 2)[X]) :\n    (ZMod 2)[X] :=\n  S /ₘ (X ^ S.rootMultiplicity 0 * (X - C 1) ^ S.rootMultiplicity 1)\n\n/-- The term A_(2k+1) at zero-based index k in the odd subsequence. -/\nnoncomputable def GallardoRahavandrainyCollatz312.oddSeq (A : (ZMod 2)[X]) :\n    ℕ → (ZMod 2)[X]\n  | 0 => GallardoRahavandrainyCollatz312.oddPart A\n  | k + 1 => GallardoRahavandrainyCollatz312.oddPart\n      (1 + GallardoRahavandrainyCollatz312.M * GallardoRahavandrainyCollatz312.oddSeq A k)\n\n/-- Gallardo and Rahavandrainy's Conjecture 3.12, including its two explicit blocks. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let A : (ZMod 2)[X] := X ^ n + X + 1\n    let degreeAt := fun k : ℕ => (GallardoRahavandrainyCollatz312.oddSeq A k).natDegree\n    ∀ t : ℕ, 1 ≤ t → 2 ^ (t + 2) < n →\n      ∃ k : ℕ,\n        (t = 1 → k = 2) ∧\n        (t = 2 → k = 4) ∧\n        0 < degreeAt k ∧\n        ∀ j : ℕ, j < 2 ^ t → degreeAt (k + j) = degreeAt k\n",
+    "state": "preparing",
+    "target_digest": "ebce114e4fce2c4e61721823ca28730e0852f2faef73ecadf1aebd4bdf44cdb4"
+  },
+  "target_id": "proposition"
+}

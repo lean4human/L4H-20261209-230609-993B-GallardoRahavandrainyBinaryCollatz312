@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient of X squared is one in characteristic two, so M has degree two also at the smallest allowed starting exponent.",
+      "clause": "coefficient-ring-and-multiplier",
+      "conclusion": "The Lean polynomial has exactly the three displayed terms of the paper multiplier, each with coefficient one.",
+      "definitions": "The notation (ZMod 2)[X] denotes the polynomial ring over the field of two elements, and X represents the source variable x.",
+      "dependencies": "The frozen file imports Mathlib and uses its polynomial ring and ZMod type to express the source definitions.",
+      "hypotheses": "The choice of multiplier is independent of n, t, the starting index and the current polynomial.",
+      "nonvacuity": "The field has two distinct elements, and the quadratic multiplier is a well-defined nonzero polynomial.",
+      "quantifiers": "The coefficient ring and multiplier are fixed globally for every initial polynomial and iteration index.",
+      "scope_and_credit": "Gallardo and Rahavandrainy define the ring and multiplier in §1, p. 2 for their binary polynomial variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A multiplicity of zero makes its factor one. An odd input loses neither factor, and an input consisting entirely of those factors gives odd part one.",
+      "clause": "oddness-and-valuations",
+      "conclusion": "The monic factors occur to their full multiplicities. Their exact quotient is coprime to X times X plus one, as in the source factorization.",
+      "definitions": "Root multiplicities at 0 and 1 are the multiplicities of the factors X and X minus one. In this field X minus one equals X plus one.",
+      "dependencies": "The two roots are distinct and the factors are monic and coprime, making monic division the exact quotient in the source formula.",
+      "hypotheses": "The dividend is nonzero on the source orbit. Initial nonzeroness follows from the leading term, and multiplication by M followed by adding one preserves it for odd inputs.",
+      "nonvacuity": "The odd polynomials include both the terminal constant one and the nonconstant multiplier M, so the operation has the intended domain.",
+      "quantifiers": "The odd-part operation is interpreted for each nonzero polynomial S encountered in the recurrence.",
+      "scope_and_credit": "The factorization and oddness criterion are from the authors in §1, p. 2. The Lean target encodes the criterion through removal of both factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family includes n equal to two, for which A is M. The later t guard independently determines which n give block obligations.",
+      "clause": "initial-trinomial",
+      "conclusion": "The let binding fixes A for the remainder of the proposition, including every term whose degree is compared.",
+      "definitions": "The starting polynomial A is X to the nth power plus X plus one in the same binary polynomial ring.",
+      "dependencies": "The family uses the fixed coefficient field and is introduced by the heading of §3.10 on p. 15.",
+      "hypotheses": "The lower bound separates the leading term from X and the constant. The coefficient at degree n is one.",
+      "nonvacuity": "The initial polynomials are defined for every n at least two, and the paper gives eligible examples at n equal to 14 and 17.",
+      "quantifiers": "The target quantifies over every natural number n with n at least two, before quantifying over t and the witness index.",
+      "scope_and_credit": "The trinomial family belongs to Conjectures 3.12 and 3.13. Conjecture 3.11 starts with powers of a polynomial in M.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to zero the succession is from A at source index 1 to A at source index 3, preserving the original starting position.",
+      "clause": "odd-subsequence-recurrence",
+      "conclusion": "The base term is the odd part of A, and the next odd term is the odd part of the intermediate even term.",
+      "definitions": "Lean index k denotes the source term A at index 2k plus 1. The intermediate source term at index 2k plus 2 is one plus M times that odd term.",
+      "dependencies": "The transformation and odd-part factorization are defined in §1, p. 2. Multiplication and addition take place in the same coefficient ring.",
+      "hypotheses": "The initial input is the stated nonzero trinomial. Each odd successor uses the previously defined odd-part operation without extra restrictions on k.",
+      "nonvacuity": "The recurrence contains the initial term and every later odd term used by the two indicated blocks and the existential block.",
+      "quantifiers": "The base case is the zero-based index zero, and the recursive clause applies at every natural successor index.",
+      "scope_and_credit": "The source authors define both even and odd sequences. The Lean recurrence composes the two steps to express the odd subsequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite sequence includes the terminal 1, whose degree is zero. No block of length at least two and common degree can contain that term.",
+      "clause": "terminal-one-and-positive-degree",
+      "conclusion": "A finite common-degree block must have positive degree because the finite sequence has only one occurrence of degree zero. Conversely, the Lean positive-degree block must lie wholly before the first 1.",
+      "definitions": "The finite source sequence ends at its first 1. The total Lean sequence keeps returning 1 thereafter since 1 plus M is X times X plus one.",
+      "dependencies": "Corollary 2.9 gives the terminal term. The absorbing property follows directly from the authors’ recurrence and factorization in §1.",
+      "hypotheses": "Every odd iterate is nonzero. The only constant that can occur in the binary odd sequence is one, and the block length is at least two.",
+      "nonvacuity": "The p. 16 example at n equal to 17 exhibits the positive degrees 14 and 12 in the respective two-term and four-term blocks.",
+      "quantifiers": "The witness gives positive degree at the starting index, and every offset j below the block length has that same degree.",
+      "scope_and_credit": "The positive-degree guard encodes the paper’s finite-sequence convention. The termination result is credited to the paper’s authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block obligations are empty at n from 2 through 8. The first eligible values for t equal to 1 and 2 are 9 and 17 respectively.",
+      "clause": "admissible-block-exponents",
+      "conclusion": "The Lean implication supplies the same range for the block assertion, with no witness required for an exponent outside that range.",
+      "definitions": "By maximality of s, t at most s minus one is equivalent to the exponent index t plus one being admissible, or two to the t plus two at most n minus one.",
+      "dependencies": "The translation uses maximality of s and monotonicity of powers of two. The paper definition is in Conjecture 3.12, p. 15.",
+      "hypotheses": "The exponent t is positive. On natural n, the bound two to the t plus two strictly less than n is equivalent to the paper inequality with a difference of at least one.",
+      "nonvacuity": "For every positive t, choosing n equal to two to the t plus two plus one satisfies the guard, so the universal range contains arbitrarily large exponents.",
+      "quantifiers": "For each fixed eligible n, the target universally quantifies over natural t satisfying both the positivity and the strict power bound.",
+      "scope_and_credit": "The strict power guard expresses the authors’ hypotheses without introducing an additional choice of s into the Lean proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero is the first term, and the largest included offset is two to the t minus one. The common degree is positive, keeping all positions before the terminal one.",
+      "clause": "equal-degree-block",
+      "conclusion": "The lean goal gives two to the t consecutive equal-degree terms. By nonincrease of odd degrees, any two endpoints of the same degree have all intermediate odd terms of that degree.",
+      "definitions": "The common degree d_t is represented by degreeAt k. The block is the sequence of positions k plus j in zero-based odd-subsequence indexing.",
+      "dependencies": "Lemma 2.3 on p. 4 justifies consecutive terms. Corollary 2.9 on p. 5 and the recurrence justify the positivity guard.",
+      "hypotheses": "The offsets run from zero through two to the t minus one. For t at least three the witness k is unrestricted apart from the block conclusion.",
+      "nonvacuity": "The examples at n equal to 14 and 17 give positive-degree blocks for eligible exponents, including the first example covering t equal to two.",
+      "quantifiers": "For each n and admissible t there exists a block start k. Every natural offset j strictly below two to the t is compared to that start.",
+      "scope_and_credit": "This is the existence assertion in Conjecture 3.12. The target allows a block inside a longer stretch and preserves the two locations explicitly named by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n equal to 8 has no such obligation. For t distinct from one this particular start constraint is vacuous.",
+      "clause": "specified-block-t-one",
+      "conclusion": "The two degree comparisons in the block place the common positive degree at the exact pair identified in the paper.",
+      "definitions": "Zero-based odd slots two and three correspond to the source terms A at indices 5 and 7.",
+      "dependencies": "The first explicit equality in Conjecture 3.12 and the index correspondence of the odd recurrence determine the witness.",
+      "hypotheses": "This obligation has t equal to one and n strictly greater than 8, under the common assumptions and recurrence.",
+      "nonvacuity": "At n equal to 14 the source gives degrees 8 and 8 at A at indices 5 and 7, with t equal to one admissible.",
+      "quantifiers": "When an admissible t equals one, the existential witness k is forced to equal two in the same block proposition.",
+      "scope_and_credit": "Gallardo and Rahavandrainy explicitly name these two odd terms in §3.10, p. 15 as the first special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n equal to 16 has no t equal to two obligation. For other admissible t this particular start constraint is vacuous.",
+      "clause": "specified-block-t-two",
+      "conclusion": "The four offsets of the block give exactly the equal-degree quadruple named in the source, with a single common positive degree.",
+      "definitions": "Zero-based odd slots four through seven correspond to the source terms indexed 9, 11, 13 and 15.",
+      "dependencies": "The second explicit equality in Conjecture 3.12 fixes the start. The recurrence supplies the odd-index correspondence.",
+      "hypotheses": "This obligation has t equal to two and n strictly greater than 16, under the common assumptions and recurrence.",
+      "nonvacuity": "At n equal to 17 the source gives degree 12 at all four specified indices, and t equal to two is admissible.",
+      "quantifiers": "When an admissible t equals two, the existential witness k is forced to equal four in the same block proposition.",
+      "scope_and_credit": "The four term positions are due to the authors of the paper. The companion length conjecture has its own conclusion and citation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54fb52f2af5301f695a9226dfe8bfab05d27826d4f68642a0a59585cb1e9f359",
+  "repository": "lean4human/L4H-20261209-230609-993B-GallardoRahavandrainyBinaryCollatz312",
+  "reviewer_operation": "site-review-VIjSwiK4eoF0NyCT_cQCEV31ongfcUzPc9MkUZ3zXzU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the §3.10 family heading and all sentences of Conjecture 3.12, including both specified equalities. The §1 definitions ground the ring and odd recurrence. Lemma 2.3 and Corollary 2.9 justify the consecutive positive-degree formulation. The frozen goal preserves every admissible n and t and registers exactly the positive block assertion. The following Conjecture 3.13 records a separate length claim.",
+  "source_digest": "46739485202ced7fc4f7d45fccade6d65252ccbdd5fb780c81a71e364951d6a4",
+  "target_id": "proposition"
+}
