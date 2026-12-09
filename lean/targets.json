@@ -24,6 +24,30 @@
           "value": "该猜想描述这族三项式的 Collatz 奇子序列中次数保持不变的区段。作者在论证同节猜想 3.13 的长度公式时对这些区段计数。"
         }
       },
+      "review": {
+        "boundary_cases": "No positive t is admissible for n from two through eight. The first allowed n is nine for t equal to one and seventeen for t equal to two. A block of size at least two excludes the terminal degree zero.",
+        "correspondence": {
+          "conclusion": "An admissible t has a block of two to the t terms of one positive degree, starting at zero-based index two for t equal to one and four for t equal to two.",
+          "correspondence": "Nonincrease of odd degrees makes the common-degree occurrences consecutive. Positivity and the absorbing terminal one make the total iteration equivalent to the finite sequence for these blocks.",
+          "definitions": "The coefficient field is ZMod 2. Odd parts use monic division by the full multiplicities at 0 and 1. Zero-based index k stands for the odd term numbered 2k plus 1.",
+          "hypotheses": "The exponent n is natural and at least two. For each positive integer t the paper’s maximality condition is equivalent to the Lean strict power bound.",
+          "reviewer": "site-review-VIjSwiK4eoF0NyCT_cQCEV31ongfcUzPc9MkUZ3zXzU",
+          "scope": "The target registers the positive statement of Conjecture 3.12 as an open question in the cited version. The paper’s later Conjecture 3.13 states its own length formula.",
+          "source_statement": "arXiv:2308.01181v2, §3.10, Conjecture 3.12 on p. 15, with the recurrence in §1 and the examples on p. 16."
+        },
+        "dependencies": "The target imports Mathlib for binary polynomials, root multiplicities and division. The semantic correspondence uses §1, Lemma 2.3 and Corollary 2.9 from the cited source.",
+        "domains": "The inputs are the nonzero binary trinomials with natural exponent n at least two. All iterate indices, admissible exponents and offsets are natural numbers.",
+        "evidence": {
+          "audit_sha256": "2d44a11b64c5ec791ba4adb8039e4cca50e8b2050b6a0e2ab884814b5938ef35",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54fb52f2af5301f695a9226dfe8bfab05d27826d4f68642a0a59585cb1e9f359"
+        },
+        "nonvacuity": "The strict power bound is satisfied by taking n equal to two to the t plus two plus one. The n equal to 17 row exhibits both explicitly located blocks.",
+        "preparer": "site-publication-502f618f0c00ae8d50816d7fcc54de8f1699b4f7",
+        "reviewer": "site-review-VIjSwiK4eoF0NyCT_cQCEV31ongfcUzPc9MkUZ3zXzU",
+        "source_sha256": "46739485202ced7fc4f7d45fccade6d65252ccbdd5fb780c81a71e364951d6a4",
+        "target_digest": "ebce114e4fce2c4e61721823ca28730e0852f2faef73ecadf1aebd4bdf44cdb4"
+      },
       "source": {
         "authors": [
           "Luis H. Gallardo",
@@ -35,7 +59,7 @@
         "revision": "502f618f0c00ae8d50816d7fcc54de8f1699b4f7",
         "sha256": "46739485202ced7fc4f7d45fccade6d65252ccbdd5fb780c81a71e364951d6a4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ebce114e4fce2c4e61721823ca28730e0852f2faef73ecadf1aebd4bdf44cdb4"
     }
   }
