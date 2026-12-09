@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-230609-993B-GallardoRahavandrainyBinaryCollatz312",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in $\\mathbb{F}_2[x]$ and let $M=x^2+x+1$. A polynomial is odd if it is coprime to $x(x+1)$. For a nonzero polynomial $S$, let $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$, where the two valuations are the multiplicities of $x$ and $x+1$ in $S$.\n\nFor a natural number $n\\ge 2$, start at $A=x^n+x+1$. Put $A_1=\\operatorname{odd}(A)$ and $A_{2k+3}=\\operatorname{odd}(1+MA_{2k+1})$ for $k\\ge 0$. The odd subsequence runs from $A_1$ through its first occurrence of $1$.\n\nLet $s$ be the greatest integer such that $n-2^{s+1}\\ge 1$. Prove that for every positive integer $t\\le s-1$, the odd subsequence contains a block of $2^t$ consecutive terms of the same positive degree $d_t$. For $t=1$ the specified terms are $A_5,A_7$. For $t=2$ they are $A_9,A_{11},A_{13},A_{15}$. For positive $t$, the condition $t\\le s-1$ is equivalent to $2^{t+2}<n$.",
+          "title": "Gallardo–Rahavandrainy Conjecture 3.12 on equal-degree blocks in binary polynomial Collatz sequences",
+          "value": "The conjecture predicts stretches of equal degrees in the odd Collatz subsequence for this trinomial family. The authors count these blocks in their argument for the companion length formula in Conjecture 3.13."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{F}_2[x]$ 上令 $M=x^2+x+1$。与 $x(x+1)$ 互素的多项式称为奇多项式。对任意非零多项式 $S$，令 $\\operatorname{odd}(S)=S/(x^{v_x(S)}(x+1)^{v_{x+1}(S)})$，其中两个赋值分别是 $x$ 和 $x+1$ 在 $S$ 中的重数。\n\n对自然数 $n\\ge 2$，从 $A=x^n+x+1$ 出发。令 $A_1=\\operatorname{odd}(A)$，并对 $k\\ge 0$ 令 $A_{2k+3}=\\operatorname{odd}(1+MA_{2k+1})$。奇子序列从 $A_1$ 开始，到首次出现 $1$ 为止，包含该项。\n\n设 $s$ 是满足 $n-2^{s+1}\\ge 1$ 的最大整数。证明对每个满足 $t\\le s-1$ 的正整数 $t$，奇子序列都含有一块 $2^t$ 个连续项，其次数同为正整数 $d_t$。当 $t=1$ 时，原文指定的两项为 $A_5,A_7$。当 $t=2$ 时，指定的四项为 $A_9,A_{11},A_{13},A_{15}$。对正整数 $t$，条件 $t\\le s-1$ 等价于 $2^{t+2}<n$。",
+          "title": "Gallardo–Rahavandrainy 猜想 3.12（二元多项式 Collatz 奇子序列中的等次数块）",
+          "value": "该猜想描述这族三项式的 Collatz 奇子序列中次数保持不变的区段。作者在论证同节猜想 3.13 的长度公式时对这些区段计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luis H. Gallardo",
+          "Olivier Rahavandrainy"
+        ],
+        "locator": "§3.10, Conjecture 3.12, p. 15. The examples are on p. 16.",
+        "path": "README.md",
+        "prior_credit": "Gallardo and Rahavandrainy prove that the odd degrees are nonincreasing (Lemma 2.3, p. 4), describe the finite subsequence ending at 1 (Corollary 2.9, p. 5), and give seven examples for the conjectured family (p. 16).",
+        "revision": "502f618f0c00ae8d50816d7fcc54de8f1699b4f7",
+        "sha256": "46739485202ced7fc4f7d45fccade6d65252ccbdd5fb780c81a71e364951d6a4"
+      },
+      "state": "preparing",
+      "target_digest": "ebce114e4fce2c4e61721823ca28730e0852f2faef73ecadf1aebd4bdf44cdb4"
+    }
+  }
 }
